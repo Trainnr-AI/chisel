@@ -1,5 +1,9 @@
 # chisel
 
+<p align="center">
+  <img src="docs/images/hero.jpg" alt="chisel: 3D robot parts in Blender, checked assemblies, and PCBs in KiCad, designed by an AI agent" width="100%">
+</p>
+
 **Turn robot ideas into buildable designs with your AI agent.** chisel is one MCP server that gives an agent
 (Claude Code, Cursor, any MCP client) your Blender for 3D parts and your KiCad for PCBs, together with the
 checks and design knowledge that make the result printable, orderable and assemblable.
@@ -7,12 +11,46 @@ checks and design knowledge that make the result printable, orderable and assemb
 Your files stay yours: the agent works in your own Blender session and your own KiCad projects. chisel ships
 only tools and knowledge.
 
+## How it works
+
+<p align="center">
+  <img src="docs/images/workflow.svg" alt="Describe the robot, the agent designs it in Blender and KiCad, chisel checks parts, fits, motion, assembly, ERC/DRC and board fit, then exports STLs and a JLCPCB package" width="100%">
+</p>
+
 ```
 agent ──MCP──▶ chisel ─┬─ blender_*  (mcp-for-blender)    ──▶ your live Blender
                        ├─ kicad_*    (KiCAD-MCP-Server)    ──▶ your KiCad projects
                        ├─ checks     parts · fit · motion · assembly · ERC/DRC · board fit
                        └─ skills     printing rules, joint patterns, PCB rules for robots
 ```
+
+## From the first robot
+
+These come from agent-cad3d, chisel's predecessor: an agent redesigned a small walking robot for weaker servos
+and designed its controller shield. Every part was proven with the checks chisel now ships.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/joint-knee.jpg" alt="Knee joint: printed link with a bearing seat around the servo output"></td>
+    <td width="50%"><img src="docs/images/coupon-horn-pocket.jpg" alt="Tolerance coupon: servo-horn pocket with tapered crush ribs"></td>
+  </tr>
+  <tr>
+    <td>Knee joint built around the exact servo model: bearing on the output, coaxial by construction
+      (<code>check_fit</code>, <code>check_motion</code>).</td>
+    <td>Tolerance coupon cut by the same code as the robot: horn pocket with 0.25 mm crush ribs, printed before
+      the robot (<code>robot-design</code> skill).</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/bay-exploded.jpg" alt="Exploded electronics bay with controller, regulator, battery and wiring"></td>
+    <td><img src="docs/images/pcb-shield.jpg" alt="Robot power and servo shield PCB, 4 layers"></td>
+  </tr>
+  <tr>
+    <td>Electronics bay, exploded in build order with its harness; every move collision-checked
+      (<code>check_assembly</code>).</td>
+    <td>4-layer power and servo shield: ERC/DRC clean, then fitted on its mating board in 3D, which caught a
+      mirrored layout DRC had passed (<code>pcb_check</code>, <code>board_fit</code>).</td>
+  </tr>
+</table>
 
 ## Install
 
