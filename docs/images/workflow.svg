@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How chisel works: describe, design, check, build</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f0b43c"/>
+    </marker>
+    <style>
+      .card { fill: #2d333b; stroke: #444c56; stroke-width: 1.5; }
+      .step { fill: #f0b43c; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; }
+      .head { fill: #e6edf3; font-size: 22px; font-weight: 600; }
+      .text { fill: #adbac7; font-size: 15px; }
+      .code { fill: #e6edf3; font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .ok { fill: #57ab5a; font-size: 15px; font-weight: 700; }
+      .pill { fill: #22272e; stroke: #444c56; }
+      .flow { stroke: #f0b43c; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="470" rx="18" fill="#22272e"/>
+
+  <!-- 1 Describe -->
+  <rect class="card" x="30" y="30" width="255" height="330" rx="14"/>
+  <text class="step" x="52" y="62">1 · DESCRIBE</text>
+  <text class="head" x="52" y="94">Your idea</text>
+  <rect class="pill" x="48" y="112" width="219" height="128" rx="12"/>
+  <text class="text" x="64" y="140">"A pan-tilt mount for</text>
+  <text class="text" x="64" y="162">two SG90 servos,</text>
+  <text class="text" x="64" y="184">printable on my A1,</text>
+  <text class="text" x="64" y="206">with a driver board."</text>
+  <text class="text" x="52" y="272">to any MCP agent:</text>
+  <text class="text" x="52" y="294">Claude Code, Cursor, …</text>
+
+  <!-- 2 Design -->
+  <rect class="card" x="325" y="30" width="255" height="330" rx="14"/>
+  <text class="step" x="347" y="62">2 · DESIGN</text>
+  <text class="head" x="347" y="94">In your apps</text>
+  <rect class="pill" x="343" y="112" width="219" height="104" rx="12"/>
+  <text class="head" x="359" y="142" font-size="18">Blender</text>
+  <text class="code" x="359" y="166">blender_*</text>
+  <text class="text" x="359" y="194">parts, joints, mounts</text>
+  <rect class="pill" x="343" y="228" width="219" height="104" rx="12"/>
+  <text class="head" x="359" y="258" font-size="18">KiCad</text>
+  <text class="code" x="359" y="282">kicad_*</text>
+  <text class="text" x="359" y="310">schematic and layout</text>
+
+  <!-- 3 Check -->
+  <rect class="card" x="620" y="30" width="255" height="330" rx="14"/>
+  <text class="step" x="642" y="62">3 · CHECK</text>
+  <text class="head" x="642" y="94">Before it's built</text>
+  <text class="ok" x="642" y="132">✓</text><text class="code" x="664" y="132">check_parts</text>
+  <text class="ok" x="642" y="164">✓</text><text class="code" x="664" y="164">check_fit</text>
+  <text class="ok" x="642" y="196">✓</text><text class="code" x="664" y="196">check_motion</text>
+  <text class="ok" x="642" y="228">✓</text><text class="code" x="664" y="228">check_assembly</text>
+  <text class="ok" x="642" y="260">✓</text><text class="code" x="664" y="260">pcb_check</text>
+  <text class="ok" x="642" y="292">✓</text><text class="code" x="664" y="292">board_fit</text>
+  <text class="text" x="642" y="330">fails? the agent fixes it</text>
+
+  <!-- 4 Build -->
+  <rect class="card" x="915" y="30" width="255" height="330" rx="14"/>
+  <text class="step" x="937" y="62">4 · BUILD</text>
+  <text class="head" x="937" y="94">Ready to make</text>
+  <rect class="pill" x="933" y="112" width="219" height="88" rx="12"/>
+  <text class="code" x="949" y="142">export_parts</text>
+  <text class="text" x="949" y="168">watertight STLs for</text>
+  <text class="text" x="949" y="188">your printer</text>
+  <rect class="pill" x="933" y="212" width="219" height="88" rx="12"/>
+  <text class="code" x="949" y="242">pcb_fab</text>
+  <text class="text" x="949" y="268">gerbers, BOM, CPL</text>
+  <text class="text" x="949" y="288">ready for JLCPCB</text>
+  <text class="text" x="937" y="330">saved in your project</text>
+
+  <!-- arrows -->
+  <path class="flow" d="M287 195 H320"/>
+  <path class="flow" d="M582 195 H615"/>
+  <path class="flow" d="M877 195 H910"/>
+  <path class="flow" d="M747 362 C747 400, 452 400, 452 366"/>
+  <text class="text" x="520" y="414" font-size="13">iterate until every check passes</text>
+
+  <!-- skills strip -->
+  <rect class="pill" x="30" y="426" width="1140" height="30" rx="8"/>
+  <text class="text" x="48" y="446" font-size="14"><tspan fill="#f0b43c" font-weight="700">SKILLS</tspan>  the agent reads chisel's design knowledge first: print tolerances from real prints · servo joint patterns · bought parts · PCB rules</text>
+</svg>

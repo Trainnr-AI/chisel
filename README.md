@@ -1,11 +1,21 @@
 # chisel
 
+<p align="center">
+  <img src="docs/images/hero.jpg" alt="chisel: 3D robot parts in Blender, checked assemblies, and PCBs in KiCad, designed by an AI agent" width="100%">
+</p>
+
 **Turn robot ideas into buildable designs with your AI agent.** chisel is one MCP server that gives an agent
 (Claude Code, Cursor, any MCP client) your Blender for 3D parts and your KiCad for PCBs, together with the
 checks and design knowledge that make the result printable, orderable and assemblable.
 
 Your files stay yours: the agent works in your own Blender session and your own KiCad projects. chisel ships
 only tools and knowledge.
+
+## How it works
+
+<p align="center">
+  <img src="docs/images/workflow.svg" alt="Describe the robot, the agent designs it in Blender and KiCad, chisel checks parts, fits, motion, assembly, ERC/DRC and board fit, then exports STLs and a JLCPCB package" width="100%">
+</p>
 
 ```
 agent ──MCP──▶ chisel ─┬─ blender_*  (mcp-for-blender)    ──▶ your live Blender

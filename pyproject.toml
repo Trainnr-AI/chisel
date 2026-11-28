@@ -18,6 +18,7 @@ dependencies = ["fastmcp>=4.2.6,<5"]
 
 [project.scripts]
 chisel = "chisel.cli:main"
+chisel-mcp = "chisel.cli:main"  # so `uvx chisel-mcp` works
 
 [project.urls]
 Repository = "https://github.com/Trainnr-AI/chisel"
